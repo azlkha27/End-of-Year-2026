@@ -5,6 +5,37 @@ BREAKFAST
 ========================= */
 
 {
+    name: "Avocado Toast with Egg",
+    type: "breakfast",
+    goals: ["balanced", "muscle"],
+    diets: ["none"],
+    calories: 420,
+    protein: 22,
+    ingredients: ["bread", "avocado", "eggs"],
+    description: "Healthy fats + protein for a strong start."
+},
+{
+    name: "Peanut Butter Banana Toast",
+    type: "breakfast",
+    goals: ["budget", "balanced"],
+    diets: ["vegetarian"],
+    calories: 390,
+    protein: 14,
+    ingredients: ["bread", "peanut butter", "banana"],
+    description: "Quick energy breakfast."
+},
+{
+    name: "Chia Pudding",
+    type: "breakfast",
+    goals: ["balanced"],
+    diets: ["vegetarian", "dairyfree"],
+    calories: 300,
+    protein: 10,
+    ingredients: ["chia seeds", "almond milk", "honey"],
+    description: "Light and nutrient-dense breakfast."
+},
+
+{
     name: "Greek Yogurt Parfait",
     type: "breakfast",
     goals: ["balanced","muscle"],
@@ -62,6 +93,37 @@ BREAKFAST
 /* =========================
 LUNCH
 ========================= */
+
+{
+    name: "Chicken Wrap",
+    type: "lunch",
+    goals: ["muscle", "athletic"],
+    diets: ["none"],
+    calories: 600,
+    protein: 40,
+    ingredients: ["chicken", "tortilla", "lettuce"],
+    description: "High protein portable meal."
+},
+{
+    name: "Falafel Bowl",
+    type: "lunch",
+    goals: ["balanced", "vegetarian"],
+    diets: ["vegetarian"],
+    calories: 580,
+    protein: 22,
+    ingredients: ["falafel", "rice", "hummus"],
+    description: "Plant-based protein meal."
+},
+{
+    name: "Egg Fried Rice",
+    type: "lunch",
+    goals: ["budget", "balanced"],
+    diets: ["none"],
+    calories: 650,
+    protein: 25,
+    ingredients: ["rice", "eggs", "vegetables"],
+    description: "Cheap and filling meal."
+},
 
 {
     name: "Chicken Rice Bowl",
@@ -123,6 +185,37 @@ DINNER
 ========================= */
 
 {
+    name: "Steak & Potatoes",
+    type: "dinner",
+    goals: ["muscle"],
+    diets: ["none"],
+    calories: 800,
+    protein: 55,
+    ingredients: ["steak", "potatoes"],
+    description: "High protein recovery meal."
+},
+{
+    name: "Shrimp Stir Fry",
+    type: "dinner",
+    goals: ["athletic", "balanced"],
+    diets: ["none"],
+    calories: 620,
+    protein: 45,
+    ingredients: ["shrimp", "rice", "vegetables"],
+    description: "Lean seafood protein meal."
+},
+{
+    name: "Vegetable Curry",
+    type: "dinner",
+    goals: ["balanced", "vegetarian"],
+    diets: ["vegetarian", "dairyfree"],
+    calories: 590,
+    protein: 18,
+    ingredients: ["vegetables", "coconut milk", "rice"],
+    description: "Flavorful plant-based dinner."
+},
+
+{
     name: "Grilled Chicken Dinner",
     type: "dinner",
     goals: ["muscle","athletic"],
@@ -180,6 +273,37 @@ DINNER
 /* =========================
 SNACKS
 ========================= */
+
+{
+    name: "Protein Bar",
+    type: "snack",
+    goals: ["muscle", "athletic"],
+    diets: ["none"],
+    calories: 250,
+    protein: 20,
+    ingredients: ["protein bar"],
+    description: "Quick protein boost."
+},
+{
+    name: "Greek Yogurt + Honey",
+    type: "snack",
+    goals: ["balanced"],
+    diets: ["vegetarian"],
+    calories: 220,
+    protein: 18,
+    ingredients: ["Greek yogurt", "honey"],
+    description: "Simple high-protein snack."
+},
+{
+    name: "Nuts Mix",
+    type: "snack",
+    goals: ["balanced", "budget"],
+    diets: ["vegetarian", "dairyfree"],
+    calories: 260,
+    protein: 10,
+    ingredients: ["almonds", "cashews", "peanuts"],
+    description: "Energy-dense healthy fats."
+},
 
 {
     name: "Trail Mix",
