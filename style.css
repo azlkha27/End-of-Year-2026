@@ -1,0 +1,349 @@
+/* ==========================
+   GENERAL
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f8f4;
+    color:#222;
+    transition:0.3s;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+header h1{
+    font-size:3rem;
+    color:#2d6a4f;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:1.1rem;
+    color:#555;
+    margin-bottom:20px;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+button{
+    background:#40916c;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    margin:5px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:1rem;
+    transition:0.25s;
+}
+
+button:hover{
+    background:#2d6a4f;
+    transform:scale(1.03);
+}
+
+#darkModeBtn{
+    background:#1d3557;
+}
+
+#darkModeBtn:hover{
+    background:#14213d;
+}
+
+/* ==========================
+   SECTIONS
+========================== */
+
+section{
+    background:white;
+    margin-bottom:25px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0px 4px 12px rgba(0,0,0,.1);
+}
+
+section h2{
+    margin-bottom:15px;
+    color:#2d6a4f;
+}
+
+/* ==========================
+   INPUT GRID
+========================== */
+
+.inputGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+select{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* ==========================
+   MEAL CARDS
+========================== */
+
+#mealResults{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.mealCard{
+    background:#fafafa;
+    border-radius:12px;
+    padding:15px;
+    box-shadow:0px 3px 8px rgba(0,0,0,.1);
+    transition:.25s;
+}
+
+.mealCard:hover{
+    transform:translateY(-5px);
+}
+
+.mealCard h3{
+    color:#2d6a4f;
+    margin-bottom:10px;
+}
+
+.mealCard p{
+    margin:6px 0;
+}
+
+.favoriteBtn{
+    margin-top:10px;
+    background:#e63946;
+}
+
+.favoriteBtn:hover{
+    background:#c1121f;
+}
+
+/* ==========================
+   NUTRITION
+========================== */
+
+#nutritionSummary{
+    font-size:1.1rem;
+    line-height:2;
+}
+
+/* ==========================
+   PROTEIN TIP
+========================== */
+
+#proteinTip{
+    font-size:1rem;
+    line-height:1.7;
+}
+
+/* ==========================
+   GROCERY LIST
+========================== */
+
+#groceryList{
+    list-style:none;
+}
+
+#groceryList li{
+    padding:10px;
+    margin:5px 0;
+    background:#edf6f9;
+    border-radius:8px;
+}
+
+/* ==========================
+   WEEKLY PLAN
+========================== */
+
+#weeklyPlan{
+    margin-top:15px;
+}
+
+.dayCard{
+    margin-bottom:12px;
+    padding:12px;
+    background:#f8f9fa;
+    border-radius:10px;
+}
+
+.dayCard h3{
+    color:#2d6a4f;
+}
+
+/* ==========================
+   FAVORITES
+========================== */
+
+#favorites{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.favoriteCard{
+    background:#fff3f3;
+    padding:15px;
+    border-radius:12px;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+    text-align:center;
+    margin-top:30px;
+    padding:20px;
+    color:#666;
+}
+
+/* ==========================
+   DARK MODE
+========================== */
+
+body.dark{
+
+    background:#1a1a1a;
+    color:white;
+
+}
+
+body.dark section{
+
+    background:#2a2a2a;
+
+}
+
+body.dark h2{
+
+    color:#90ee90;
+
+}
+
+body.dark header h1{
+
+    color:#90ee90;
+
+}
+
+body.dark header p{
+
+    color:#ddd;
+
+}
+
+body.dark .mealCard{
+
+    background:#333;
+
+}
+
+body.dark .favoriteCard{
+
+    background:#444;
+
+}
+
+body.dark .dayCard{
+
+    background:#3a3a3a;
+
+}
+
+body.dark #groceryList li{
+
+    background:#444;
+
+}
+
+body.dark input{
+
+    background:#444;
+    color:white;
+    border:none;
+
+}
+
+body.dark select{
+
+    background:#444;
+    color:white;
+    border:none;
+
+}
+
+body.dark footer{
+
+    color:#ccc;
+
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#40916c;
+    border-radius:20px;
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:700px){
+
+    header h1{
+        font-size:2rem;
+    }
+
+    button{
+        width:100%;
+    }
+
+}

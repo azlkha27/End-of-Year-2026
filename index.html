@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Meal Planner & Grocery Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <header>
+
+            <h1>🥗 Smart Meal Planner</h1>
+
+            <p>
+                Personalized meal recommendations and grocery planning.
+            </p>
+
+            <button id="darkModeBtn">
+                🌙 Toggle Dark Mode
+            </button>
+
+        </header>
+
+        <!-- User Inputs -->
+
+        <section class="inputSection">
+
+            <h2>Your Preferences</h2>
+
+            <div class="inputGrid">
+
+                <div>
+
+                    <label>Goal</label>
+
+                    <select id="goal">
+
+                        <option value="balanced">Balanced</option>
+                        <option value="athletic">Athletic Performance</option>
+                        <option value="muscle">Muscle Support</option>
+                        <option value="budget">Budget Friendly</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Diet</label>
+
+                    <select id="diet">
+
+                        <option value="none">No Restrictions</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="halal">Halal</option>
+                        <option value="dairyfree">Dairy Free</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Meal Type</label>
+
+                    <select id="mealType">
+
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Dinner</option>
+                        <option value="snack">Snack</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Activity Level</label>
+
+                    <select id="activity">
+
+                        <option value="light">Light</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="active">Very Active</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <label>Disliked Ingredients</label>
+
+            <input
+                type="text"
+                id="dislikes"
+                placeholder="Example: eggs, mushrooms, tomatoes">
+
+            <br><br>
+
+            <button id="generateBtn">
+
+                🍽 Generate Meals
+
+            </button>
+
+            <button id="randomBtn">
+
+                🎲 Surprise Me
+
+            </button>
+
+        </section>
+
+        <!-- Meal Results -->
+
+        <section>
+
+            <h2>Recommended Meals</h2>
+
+            <div id="mealResults">
+
+                <p>
+                    Your recommended meals will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Nutrition Summary -->
+
+        <section>
+
+            <h2>Nutrition Summary</h2>
+
+            <div id="nutritionSummary">
+
+                <p>Total Calories: 0</p>
+
+                <p>Total Protein: 0g</p>
+
+            </div>
+
+        </section>
+
+        <!-- Protein Tip -->
+
+        <section>
+
+            <h2>Protein Tip</h2>
+
+            <div id="proteinTip">
+
+                Select your activity level and generate meals.
+
+            </div>
+
+        </section>
+
+        <!-- Grocery List -->
+
+        <section>
+
+            <h2>🛒 Grocery List</h2>
+
+            <ul id="groceryList">
+
+            </ul>
+
+        </section>
+
+        <!-- Weekly Planner -->
+
+        <section>
+
+            <h2>📅 Weekly Meal Planner</h2>
+
+            <button id="weeklyBtn">
+
+                Generate Weekly Plan
+
+            </button>
+
+            <div id="weeklyPlan">
+
+            </div>
+
+        </section>
+
+        <!-- Favorite Meals -->
+
+        <section>
+
+            <h2>❤️ Favorite Meals</h2>
+
+            <div id="favorites">
+
+                No favorites yet.
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer>
+
+            <hr>
+
+            <p>
+
+                Smart Meal Planner & Grocery Assistant
+
+            </p>
+
+            <p>
+
+                End of Year Coding Project
+
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- Meal Database -->
+
+    <script src="meals.js"></script>
+
+    <!-- Main Logic -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
