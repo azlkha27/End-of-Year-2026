@@ -3,7 +3,6 @@
 
 <head>
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -20,135 +19,219 @@
 
 <div class="container">
 
-    <!-- HEADER -->
-    <header>
+    <!-- TOP BAR (STICKY) -->
+    <header class="topBar" id="topBar">
 
-        <div class="topBar">
+        <div class="brand">🥗 Smart Meal Planner</div>
 
-            <div class="brand">
-                🥗 Smart Meal Planner
-            </div>
+        <!-- NAV -->
+        <div class="navTabs" id="navTabs">
 
-            <div class="favCounter" id="favCounter">
-                ❤️ 0 favorites
-            </div>
+            <span class="tabIndicator" id="tabIndicator"></span>
+
+            <button class="tabBtn active" data-tab="about" onclick="showTab('about', this)">About</button>
+            <button class="tabBtn" data-tab="planner" onclick="showTab('planner', this)">Meal Planner</button>
+            <button class="tabBtn" data-tab="grocery" onclick="showTab('grocery', this)">Grocery</button>
+            <button class="tabBtn" data-tab="weekly" onclick="showTab('weekly', this)">Weekly</button>
 
         </div>
 
-        <h1>Plan smarter meals in seconds</h1>
-
-        <p>Personalized recommendations, nutrition tracking, and grocery planning.</p>
-
-        <button id="darkModeBtn">🌙 Toggle Theme</button>
+        <div class="favCounter" id="favCounter">❤️ 0</div>
 
     </header>
 
-    <!-- INPUTS -->
-    <section>
-
-        <h2>Your Preferences</h2>
-
-        <div class="inputGrid">
-
-            <div>
-                <label>Goal</label>
-                <select id="goal">
-                    <option value="balanced">Balanced</option>
-                    <option value="athletic">Athletic Performance</option>
-                    <option value="muscle">Muscle Support</option>
-                    <option value="budget">Budget Friendly</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Diet</label>
-                <select id="diet">
-                    <option value="none">No Restrictions</option>
-                    <option value="vegetarian">Vegetarian</option>
-                    <option value="halal">Halal</option>
-                    <option value="dairyfree">Dairy Free</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Meal Type</label>
-                <select id="mealType">
-                    <option value="breakfast">Breakfast</option>
-                    <option value="lunch">Lunch</option>
-                    <option value="dinner">Dinner</option>
-                    <option value="snack">Snack</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Activity Level</label>
-                <select id="activity">
-                    <option value="light">Light</option>
-                    <option value="moderate">Moderate</option>
-                    <option value="active">Very Active</option>
-                </select>
-            </div>
-
-        </div>
-
-        <br>
-
-        <label>Search Meals</label>
-        <input id="searchInput" placeholder="Search chicken, pasta, yogurt..." />
-
-        <br><br>
-
-        <label>Disliked Ingredients</label>
-        <input id="dislikes" placeholder="Example: eggs, mushrooms, tomatoes">
-
-        <br><br>
-
-        <button id="generateBtn">🍽 Generate Meals</button>
-        <button id="randomBtn">🎲 Surprise Me</button>
-
+    <!-- ABOUT -->
+    <section id="about" class="tabSection activeTab">
+        <h2>About</h2>
+        <p>Smart Meal Planner helps you generate meals, track nutrition, and organize groceries instantly.</p>
     </section>
 
-    <!-- MEALS -->
-    <section>
-        <h2>Recommended Meals</h2>
-        <div id="mealResults"></div>
-    </section>
+    <!-- MEAL PLANNER -->
+    <div id="planner" class="tabSection">
 
-    <!-- NUTRITION -->
-    <section>
-        <h2>Nutrition Summary</h2>
-        <div id="nutritionSummary"></div>
-    </section>
+        <section>
+            <h2>Preferences</h2>
 
-    <!-- TIP -->
-    <section>
-        <h2>Protein Tip</h2>
-        <div id="proteinTip"></div>
-    </section>
+            <div class="inputGrid">
+                <div>
+                    <label>Goal</label>
+                    <select id="goal"></select>
+                </div>
+
+                <div>
+                    <label>Diet</label>
+                    <select id="diet"></select>
+                </div>
+
+                <div>
+                    <label>Meal Type</label>
+                    <select id="mealType"></select>
+                </div>
+
+                <div>
+                    <label>Activity</label>
+                    <select id="activity"></select>
+                </div>
+            </div>
+
+            <br>
+
+            <input id="searchInput" placeholder="Search meals...">
+            <br><br>
+
+            <input id="dislikes" placeholder="Disliked ingredients">
+
+            <br><br>
+
+            <button id="generateBtn">🍽 Generate Meals</button>
+            <button id="randomBtn">🎲 Surprise Me</button>
+
+        </section>
+
+        <section>
+            <h2>Meals</h2>
+            <div id="mealResults"></div>
+        </section>
+
+        <section>
+            <h2>Nutrition</h2>
+            <div id="nutritionSummary"></div>
+        </section>
+
+        <section>
+            <h2>Protein Tip</h2>
+            <div id="proteinTip"></div>
+        </section>
+
+        <section>
+            <h2>Favorites</h2>
+            <div id="favorites"></div>
+        </section>
+
+    </div>
 
     <!-- GROCERY -->
-    <section>
+    <section id="grocery" class="tabSection">
         <h2>🛒 Grocery List</h2>
         <ul id="groceryList"></ul>
     </section>
 
     <!-- WEEKLY -->
-    <section>
+    <section id="weekly" class="tabSection">
         <h2>📅 Weekly Plan</h2>
         <button id="weeklyBtn">Generate Weekly Plan</button>
         <div id="weeklyPlan"></div>
     </section>
 
-    <!-- FAVORITES -->
-    <section>
-        <h2>❤️ Favorites</h2>
-        <div id="favorites"></div>
+</div>
+
+<script src="meals.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Meal Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">    
+
+    <!-- ABOUT -->
+    <section id="about" class="tabSection activeTab">
+        <h2>About</h2>
+        <p>Smart Meal Planner helps you generate meals, track nutrition, and organize groceries instantly.</p>
     </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>Smart Meal Planner • Final Project</p>
-    </footer>
+    <!-- MEAL PLANNER -->
+    <div id="planner" class="tabSection">
+
+        <section>
+            <h2>Preferences</h2>
+
+            <div class="inputGrid">
+                <div>
+                    <label>Goal</label>
+                    <select id="goal"></select>
+                </div>
+
+                <div>
+                    <label>Diet</label>
+                    <select id="diet"></select>
+                </div>
+
+                <div>
+                    <label>Meal Type</label>
+                    <select id="mealType"></select>
+                </div>
+
+                <div>
+                    <label>Activity</label>
+                    <select id="activity"></select>
+                </div>
+            </div>
+
+            <br>
+
+            <input id="searchInput" placeholder="Search meals...">
+            <br><br>
+
+            <input id="dislikes" placeholder="Disliked ingredients">
+
+            <br><br>
+
+            <button id="generateBtn">🍽 Generate Meals</button>
+            <button id="randomBtn">🎲 Surprise Me</button>
+
+        </section>
+
+        <section>
+            <h2>Meals</h2>
+            <div id="mealResults"></div>
+        </section>
+
+        <section>
+            <h2>Nutrition</h2>
+            <div id="nutritionSummary"></div>
+        </section>
+
+        <section>
+            <h2>Protein Tip</h2>
+            <div id="proteinTip"></div>
+        </section>
+
+        <section>
+            <h2>Favorites</h2>
+            <div id="favorites"></div>
+        </section>
+
+    </div>
+
+    <!-- GROCERY -->
+    <section id="grocery" class="tabSection">
+        <h2>🛒 Grocery List</h2>
+        <ul id="groceryList"></ul>
+    </section>
+
+    <!-- WEEKLY -->
+    <section id="weekly" class="tabSection">
+        <h2>📅 Weekly Plan</h2>
+        <button id="weeklyBtn">Generate Weekly Plan</button>
+        <div id="weeklyPlan"></div>
+    </section>
 
 </div>
 

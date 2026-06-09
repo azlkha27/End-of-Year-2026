@@ -1,5 +1,6 @@
+
 /* =========================
-   BASE SYSTEM (NOTION / APPLE STYLE)
+   BASE SYSTEM
 ========================= */
 
 *{
@@ -19,48 +20,113 @@ body{
     width:92%;
     max-width:1100px;
     margin:auto;
-    padding:30px 0;
+    padding:20px 0;
 }
 
 /* =========================
-   HEADER (APP STYLE)
+   STICKY TOP BAR (APP STYLE)
 ========================= */
 
-header{
-    margin-bottom:30px;
-}
-
-header h1{
-    font-size:2.2rem;
-    font-weight:700;
-    letter-spacing:-0.5px;
-    margin-top:12px;
-}
-
-header p{
-    color:#666;
-    margin-top:6px;
-}
-
-/* TOP BAR */
-
 .topBar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
     display:flex;
-    justify-content:space-between;
     align-items:center;
-    padding:10px 14px;
+    justify-content:space-between;
+    gap:12px;
+
+    padding:12px 16px;
+
     background:white;
     border:1px solid #eaeaea;
     border-radius:12px;
+
+    transition:0.3s ease;
 }
 
+/* shadow on scroll */
+.topBar.scrolled{
+    box-shadow:0 8px 22px rgba(0,0,0,0.08);
+}
+
+/* brand */
 .brand{
     font-weight:700;
+    font-size:1.05rem;
+    white-space:nowrap;
 }
 
+/* favorites counter */
 .favCounter{
     font-size:0.9rem;
     color:#666;
+    white-space:nowrap;
+}
+
+/* =========================
+   NAV TABS
+========================= */
+
+.navTabs{
+    position:relative;
+    display:flex;
+    gap:6px;
+    flex:1;
+    justify-content:center;
+}
+
+/* animated indicator */
+.tabIndicator{
+    position:absolute;
+    bottom:-6px;
+    left:0;
+
+    height:3px;
+    width:80px;
+    background:#111;
+    border-radius:10px;
+
+    transition:0.35s ease;
+}
+
+/* tab buttons */
+.tabBtn{
+    background:transparent;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+    font-size:0.9rem;
+    color:#666;
+
+    transition:0.2s ease;
+}
+
+.tabBtn:hover {
+    color: black; 
+}
+
+.tabBtn.active {
+    color: #2f3b52; /* deep muted blue-grey */
+    font-weight: 600;
+}
+
+/* =========================
+   TAB SYSTEM (SMOOTH TRANSITIONS)
+========================= */
+
+.tabSection{
+    display:none;
+    opacity:0;
+    transform:translateY(10px);
+    transition:0.35s ease;
+}
+
+.tabSection.activeTab{
+    display:block;
+    opacity:1;
+    transform:translateY(0);
 }
 
 /* =========================
@@ -72,7 +138,7 @@ section{
     border:1px solid #eaeaea;
     border-radius:14px;
     padding:18px;
-    margin-bottom:16px;
+    margin-top:16px;
     box-shadow:0 1px 3px rgba(0,0,0,0.04);
     transition:0.2s ease;
 }
@@ -83,12 +149,12 @@ section:hover{
 }
 
 section h2{
-    font-size:1.1rem;
     margin-bottom:12px;
+    font-size:1.1rem;
 }
 
 /* =========================
-   BUTTON SYSTEM
+   BUTTONS
 ========================= */
 
 button{
@@ -98,26 +164,28 @@ button{
     padding:10px 14px;
     border-radius:10px;
     cursor:pointer;
-    font-size:0.95rem;
     transition:0.2s ease;
 }
 
 button:hover{
-    background:#333;
+    background:grey;
     transform:translateY(-1px);
 }
 
-button:active{
-    transform:scale(0.98);
-}
+/* =========================
+   INPUTS
+========================= */
 
-#darkModeBtn{
-    background:#eaeaea;
-    color:#111;
+input, select{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #e5e5e5;
+    font-size:0.95rem;
 }
 
 /* =========================
-   INPUT SYSTEM
+   GRID
 ========================= */
 
 .inputGrid{
@@ -129,21 +197,12 @@ button:active{
 label{
     font-size:0.85rem;
     color:#555;
-    margin-bottom:6px;
     display:block;
-}
-
-input, select{
-    width:100%;
-    padding:10px;
-    border-radius:10px;
-    border:1px solid #e5e5e5;
-    background:white;
-    font-size:0.95rem;
+    margin-bottom:6px;
 }
 
 /* =========================
-   MEAL CARDS (MAIN FEATURE)
+   MEAL CARDS
 ========================= */
 
 #mealResults{
@@ -165,26 +224,14 @@ input, select{
     box-shadow:0 10px 25px rgba(0,0,0,0.08);
 }
 
-.mealCard h3{
-    margin-bottom:6px;
-}
-
+/* =========================
+   FAVORITES
+========================= */
 
 #favorites{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
     gap:12px;
-.mealCard p{
-    margin:6px 0;
-}
-
-.favoriteBtn{
-    margin-top:10px;
-    background:#f58676;
-}
-
-.favoriteBtn:hover{
-    background:#f2bbb3;
 }
 
 .favoriteCard{
@@ -195,7 +242,7 @@ input, select{
 }
 
 /* =========================
-   WEEKLY PLAN
+   WEEKLY
 ========================= */
 
 .dayCard{
@@ -207,7 +254,7 @@ input, select{
 }
 
 /* =========================
-   GROCERY LIST
+   GROCERY
 ========================= */
 
 #groceryList{
@@ -237,7 +284,7 @@ input, select{
 }
 
 /* =========================
-   DARK MODE (FIXED + CLEAN)
+   DARK MODE (FIXED COMPLETE)
 ========================= */
 
 body.dark{
@@ -245,30 +292,11 @@ body.dark{
     color:#eaeaea;
 }
 
-/* GLOBAL TEXT FIX (THIS IS THE IMPORTANT PART) */
-body.dark p,
-body.dark h1,
-body.dark h2,
-body.dark h3,
-body.dark label,
-body.dark span,
-body.dark div{
-    color:#eaeaea;
-}
-
-/* MUTED TEXT FIX (sub text stays softer but visible) */
-body.dark header p,
-body.dark .favCounter{
-    color:#b5b5b5;
-}
-
-/* CARDS */
 body.dark section{
     background:#1a1a1c;
     border-color:#2a2a2a;
 }
 
-/* MEAL + UI CARDS */
 body.dark .mealCard,
 body.dark .favoriteCard,
 body.dark .dayCard{
@@ -276,7 +304,6 @@ body.dark .dayCard{
     border-color:#2a2a2a;
 }
 
-/* INPUTS */
 body.dark input,
 body.dark select{
     background:#1a1a1c;
@@ -284,7 +311,6 @@ body.dark select{
     border-color:#333;
 }
 
-/* BUTTONS */
 body.dark button{
     background:#2a2a2a;
     color:#eaeaea;
@@ -294,19 +320,18 @@ body.dark button:hover{
     background:#3a3a3a;
 }
 
-/* GROCERY LIST */
 body.dark #groceryList li{
     background:#2a2a2a;
     color:#eaeaea;
 }
 
-/* TOP BAR */
 body.dark .topBar{
     background:#1a1a1c;
     border-color:#2a2a2a;
 }
+
 /* =========================
-   ANIMATIONS (PRODUCT FEEL)
+   ANIMATIONS
 ========================= */
 
 @keyframes fadeIn{
@@ -338,11 +363,62 @@ body.dark .topBar{
 
     .topBar{
         flex-direction:column;
-        gap:8px;
-        text-align:center;
+        align-items:stretch;
+        gap:10px;
     }
 
-    button{
-        width:100%;
+    .navTabs{
+        justify-content:space-between;
     }
+}
+
+.tabIndicator{
+    position:absolute;
+    bottom:-6px;
+    left:0;
+    height:3px;
+    width:0px; /* IMPORTANT FIX */
+    background:#111;
+    border-radius:10px;
+    transition:0.35s ease;
+}
+
+/* =========================
+   SMOOTH DROPDOWNS (UI POLISH)
+========================= */
+
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    font-size: 0.95rem;
+
+    transition: all 0.25s ease;
+    background: white;
+}
+
+/* focus animation */
+select:focus {
+    outline: none;
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-color: #9aa4b2;
+}
+
+/* optional hover soft lift */
+select:hover {
+    border-color: #c7cdd6;
+}
+
+
+label {
+    font-size: 0.85rem;
+    color: #555;
+    display: block;
+    margin-bottom: 6px;
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
 }
