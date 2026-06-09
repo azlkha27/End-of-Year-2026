@@ -1,15 +1,8 @@
 // =========================
-// SMART MEAL PLANNER
-// FINAL POLISHED SCRIPT
-// =========================
-
-
-// =========================
-// GLOBAL STATE
+// STATE
 // =========================
 
 let favorites = [];
-
 
 // =========================
 // DOM ELEMENTS
@@ -28,28 +21,96 @@ const groceryEl = document.getElementById("groceryList");
 const proteinEl = document.getElementById("proteinTip");
 const favCounterEl = document.getElementById("favCounter");
 
+// buttons
 const generateBtn = document.getElementById("generateBtn");
 const randomBtn = document.getElementById("randomBtn");
 const weeklyBtn = document.getElementById("weeklyBtn");
 
-
 // =========================
-// INIT
+// INIT (SAFE ORDER)
 // =========================
 
-window.addEventListener("load", initApp);
+window.addEventListener("load", () => {
 
-function initApp(){
+    populateDropdowns();
+
     loadFavorites();
     loadDarkMode();
     updateFavoriteCounter();
-    updateProteinTip();
-}
 
+    setupTabDefault();
+});
 
 // =========================
-// MAIN GENERATION (SMART FALLBACK SYSTEM)
-// ALWAYS RETURNS RESULTS
+// DROPDOWNS (FIXED)
+// =========================
+
+function populateDropdowns(){
+
+    fill(goalEl, ["balanced","athletic","muscle","budget"]);
+    fill(dietEl, ["none","vegetarian","halal","dairyfree"]);
+    fill(mealTypeEl, ["breakfast","lunch","dinner","snack"]);
+    fill(activityEl, ["light","moderate","active"]);
+}
+
+function fill(el, arr){
+    el.innerHTML = "";
+    arr.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = v;
+        el.appendChild(opt);
+    });
+}
+
+// =========================
+// TAB SYSTEM (STABLE FIX)
+// =========================
+
+function showTab(tabName, btn){
+
+    document.querySelectorAll(".tabSection")
+        .forEach(t => t.classList.remove("activeTab"));
+
+    const target = document.getElementById(tabName);
+    if(target) target.classList.add("activeTab");
+
+    document.querySelectorAll(".tabBtn")
+        .forEach(b => b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    const indicator = document.getElementById("tabIndicator");
+
+    requestAnimationFrame(() => {
+        indicator.style.width = btn.offsetWidth + "px";
+        indicator.style.left = btn.offsetLeft + "px";
+    });
+}
+
+// ensures correct startup state (FIXED ORIGINAL BUG)
+function setupTabDefault(){
+
+    const btn = document.querySelector(".tabBtn[data-tab='planner']");
+
+    if(btn){
+        showTab("planner", btn);
+    }
+}
+
+// resize safety
+window.addEventListener("resize", () => {
+    const active = document.querySelector(".tabBtn.active");
+    const indicator = document.getElementById("tabIndicator");
+
+    if(active && indicator){
+        indicator.style.width = active.offsetWidth + "px";
+        indicator.style.left = active.offsetLeft + "px";
+    }
+});
+
+// =========================
+// MEAL GENERATION (RESTORED + FIXED)
 // =========================
 
 function generateMeals(){
@@ -58,7 +119,7 @@ function generateMeals(){
     const diet = dietEl.value;
     const type = mealTypeEl.value;
 
-    const dislikes = dislikesEl.value
+    const dislikes = (dislikesEl.value || "")
         .toLowerCase()
         .split(",")
         .map(x => x.trim())
@@ -77,37 +138,28 @@ function generateMeals(){
         return goalMatch && dietMatch && typeMatch && dislikeMatch;
     });
 
-    // fallback system (prevents empty results)
-    if(results.length < 3){
-
-        results = meals.filter(meal =>
-            meal.type === type
-        );
+    // fallback so it NEVER breaks
+    if(results.length === 0){
+        results = meals.filter(m => m.type === type);
     }
 
-    if(results.length < 3){
-        results = [...meals].sort(() => Math.random() - 0.5).slice(0,3);
+    if(results.length === 0){
+        results = [...meals].slice(0, 6);
     }
 
-    displayMeals(results.slice(0,6));
+    displayMeals(results.slice(0, 6));
     updateNutrition(results);
-    updateGrocery(results);
+    updateGrocery();
     updateProteinTip();
 }
 
-
 // =========================
-// DISPLAY MEALS (SMART UI RENDER)
+// DISPLAY
 // =========================
 
 function displayMeals(list){
 
     mealResultsEl.innerHTML = "";
-
-    if(list.length === 0){
-        mealResultsEl.innerHTML = "<p>No meals found.</p>";
-        return;
-    }
 
     list.forEach(meal => {
 
@@ -125,9 +177,7 @@ function displayMeals(list){
 
             <button class="favoriteBtn"
                 onclick="toggleFavorite('${meal.name}')">
-
                 ${isFavorite(meal.name) ? "❤️ Favorited" : "🤍 Favorite"}
-
             </button>
         `;
 
@@ -135,26 +185,26 @@ function displayMeals(list){
     });
 }
 
+// =========================
+// SEARCH FIXED
+// =========================
+
+if(searchEl){
+    searchEl.addEventListener("input", function(){
+
+        const q = this.value.toLowerCase();
+
+        const filtered = meals.filter(m =>
+            m.name.toLowerCase().includes(q) ||
+            m.ingredients.some(i => i.toLowerCase().includes(q))
+        );
+
+        displayMeals(filtered);
+    });
+}
 
 // =========================
-// SEARCH (REAL-TIME FILTER)
-// =========================
-
-searchEl.addEventListener("input", function(){
-
-    const q = this.value.toLowerCase();
-
-    const filtered = meals.filter(m =>
-        m.name.toLowerCase().includes(q) ||
-        m.ingredients.some(i => i.toLowerCase().includes(q))
-    );
-
-    displayMeals(filtered);
-});
-
-
-// =========================
-// RANDOM MEAL
+// RANDOM
 // =========================
 
 function randomMeal(){
@@ -163,12 +213,11 @@ function randomMeal(){
 
     displayMeals([meal]);
     updateNutrition([meal]);
-    updateGrocery([meal]);
+    updateGrocery();
 }
 
-
 // =========================
-// WEEKLY PLAN
+// WEEKLY
 // =========================
 
 function generateWeeklyPlan(){
@@ -195,7 +244,6 @@ function generateWeeklyPlan(){
     });
 }
 
-
 // =========================
 // NUTRITION
 // =========================
@@ -216,28 +264,38 @@ function updateNutrition(list){
     `;
 }
 
-
 // =========================
-// GROCERY LIST
+// GROCERY
 // =========================
 
-function updateGrocery(list){
+function updateGrocery(){
+
+    const groceryEl = document.getElementById("groceryList");
 
     const items = new Set();
 
-    list.forEach(m => {
-        m.ingredients.forEach(i => items.add(i));
+    // ONLY FAVORITES
+    favorites.forEach(meal => {
+        meal.ingredients.forEach(ing => items.add(ing));
     });
 
     groceryEl.innerHTML = "";
 
-    [...items].forEach(i => {
-        const li = document.createElement("li");
-        li.textContent = i;
-        groceryEl.appendChild(li);
-    });
-}
+    if(items.size === 0){
+        groceryEl.innerHTML = "<p>No items yet. Add favorites to build your grocery list.</p>";
+        return;
+    }
 
+    [...items]
+        .sort()
+        .forEach(item => {
+
+            const li = document.createElement("li");
+            li.textContent = item;
+            groceryEl.appendChild(li);
+
+        });
+}
 
 // =========================
 // PROTEIN TIP
@@ -247,19 +305,16 @@ function updateProteinTip(){
 
     const a = activityEl.value;
 
-    const msg =
+    proteinEl.textContent =
         a === "light"
         ? "Light activity: include protein in 2 meals daily."
         : a === "moderate"
         ? "Moderate activity: aim for protein in every meal."
         : "High activity: prioritize protein in meals + snacks.";
-
-    proteinEl.textContent = msg;
 }
 
-
 // =========================
-// FAVORITES SYSTEM (TOGGLE)
+// FAVORITES
 // =========================
 
 function isFavorite(name){
@@ -269,7 +324,6 @@ function isFavorite(name){
 function toggleFavorite(name){
 
     const meal = meals.find(m => m.name === name);
-
     if(!meal) return;
 
     if(isFavorite(name)){
@@ -281,8 +335,9 @@ function toggleFavorite(name){
     saveFavorites();
     renderFavorites();
     updateFavoriteCounter();
+    updateGrocery(); // 🔥 NEW SYNC BEHAVIOR
 
-    generateMeals(); // refresh UI state
+    generateMeals();
 }
 
 function renderFavorites(){
@@ -314,18 +369,15 @@ function renderFavorites(){
     });
 }
 
-
 // =========================
-// COUNTER (REAL APP FEEL)
+// COUNTER
 // =========================
 
 function updateFavoriteCounter(){
-
-    if(!favCounterEl) return;
-
-    favCounterEl.textContent = `❤️ ${favorites.length} favorites`;
+    if(favCounterEl){
+        favCounterEl.textContent = `❤️ ${favorites.length} favorites`;
+    }
 }
-
 
 // =========================
 // STORAGE
@@ -344,15 +396,14 @@ function loadFavorites(){
     }
 
     renderFavorites();
-}
-
+    updateGrocery(); // 🔥 ensures grocery list loads on refresh
+    }
 
 // =========================
 // DARK MODE
 // =========================
 
 function toggleDarkMode(){
-
     document.body.classList.toggle("dark");
 
     localStorage.setItem(
@@ -368,14 +419,13 @@ function loadDarkMode(){
     }
 }
 
-
 // =========================
-// EVENTS
+// BUTTON EVENTS
 // =========================
 
-generateBtn.addEventListener("click", generateMeals);
-randomBtn.addEventListener("click", randomMeal);
-weeklyBtn.addEventListener("click", generateWeeklyPlan);
+generateBtn?.addEventListener("click", generateMeals);
+randomBtn?.addEventListener("click", randomMeal);
+weeklyBtn?.addEventListener("click", generateWeeklyPlan);
 
 document.getElementById("darkModeBtn")
-.addEventListener("click", toggleDarkMode);
+?.addEventListener("click", toggleDarkMode);
