@@ -169,14 +169,22 @@ input, select{
     margin-bottom:6px;
 }
 
-/* =========================
-   FAVORITES
-========================= */
 
 #favorites{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
     gap:12px;
+.mealCard p{
+    margin:6px 0;
+}
+
+.favoriteBtn{
+    margin-top:10px;
+    background:#f58676;
+}
+
+.favoriteBtn:hover{
+    background:#f2bbb3;
 }
 
 .favoriteCard{
