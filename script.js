@@ -1,33 +1,37 @@
 // =========================
+// SMART MEAL PLANNER
+// SCRIPT.JS PART 1
+// =========================
+
+// =========================
 // STATE
 // =========================
 
 let favorites = [];
 
 // =========================
-// DOM ELEMENTS
+// DOM
 // =========================
 
 const goalEl = document.getElementById("goal");
 const dietEl = document.getElementById("diet");
 const mealTypeEl = document.getElementById("mealType");
 const activityEl = document.getElementById("activity");
+
 const dislikesEl = document.getElementById("dislikes");
 const searchEl = document.getElementById("searchInput");
 
 const mealResultsEl = document.getElementById("mealResults");
-const nutritionEl = document.getElementById("nutritionSummary");
 const groceryEl = document.getElementById("groceryList");
 const proteinEl = document.getElementById("proteinTip");
 const favCounterEl = document.getElementById("favCounter");
 
-// buttons
 const generateBtn = document.getElementById("generateBtn");
 const randomBtn = document.getElementById("randomBtn");
 const weeklyBtn = document.getElementById("weeklyBtn");
 
 // =========================
-// INIT (SAFE ORDER)
+// INITIALIZE
 // =========================
 
 window.addEventListener("load", () => {
@@ -35,266 +39,636 @@ window.addEventListener("load", () => {
     populateDropdowns();
 
     loadFavorites();
+
     loadDarkMode();
+
     updateFavoriteCounter();
 
+    updateProteinTip();
+
     setupTabDefault();
+
 });
 
 // =========================
-// DROPDOWNS (FIXED)
+// DROPDOWNS
 // =========================
 
 function populateDropdowns(){
 
-    fill(goalEl, ["balanced","athletic","muscle","budget"]);
-    fill(dietEl, ["none","vegetarian","halal","dairyfree"]);
-    fill(mealTypeEl, ["breakfast","lunch","dinner","snack"]);
-    fill(activityEl, ["light","moderate","active"]);
+    fill(goalEl,[
+        "balanced",
+        "athletic",
+        "muscle",
+        "budget"
+    ]);
+
+    fill(dietEl,[
+        "none",
+        "vegetarian",
+        "halal",
+        "dairyfree"
+    ]);
+
+    fill(mealTypeEl,[
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+    ]);
+
+    fill(activityEl,[
+        "light",
+        "moderate",
+        "active"
+    ]);
 }
 
-function fill(el, arr){
-    el.innerHTML = "";
-    arr.forEach(v => {
-        const opt = document.createElement("option");
-        opt.value = v;
-        opt.textContent = v;
-        el.appendChild(opt);
+function fill(el,list){
+
+    if(!el) return;
+
+    el.innerHTML="";
+
+    list.forEach(item=>{
+
+        const option=document.createElement("option");
+
+        option.value=item;
+
+        option.textContent=
+            item.charAt(0).toUpperCase()+
+            item.slice(1);
+
+        el.appendChild(option);
+
     });
+
 }
 
 // =========================
-// TAB SYSTEM (STABLE FIX)
+// FILTER SYSTEM
+// (USED BY BOTH GENERATORS)
 // =========================
 
-function showTab(tabName, btn){
+function getDislikes(){
 
-    document.querySelectorAll(".tabSection")
-        .forEach(t => t.classList.remove("activeTab"));
+    return (dislikesEl.value || "")
+    .toLowerCase()
+    .split(",")
+    .map(x=>x.trim())
+    .filter(Boolean);
 
-    const target = document.getElementById(tabName);
-    if(target) target.classList.add("activeTab");
+}
 
-    document.querySelectorAll(".tabBtn")
-        .forEach(b => b.classList.remove("active"));
+function mealMatches(meal,typeFilter=null){
+
+    const goal=goalEl.value;
+    const diet=dietEl.value;
+
+    const dislikes=getDislikes();
+
+    const goalMatch=
+        meal.goals.includes(goal);
+
+    const dietMatch=
+        meal.diets.includes(diet);
+
+    const typeMatch=
+        typeFilter
+        ? meal.type===typeFilter
+        : true;
+
+    const dislikeMatch=
+        !meal.ingredients.some(i=>
+            dislikes.includes(
+                i.toLowerCase()
+            )
+        );
+
+    return (
+        goalMatch &&
+        dietMatch &&
+        typeMatch &&
+        dislikeMatch
+    );
+
+}
+
+// =========================
+// TAB SYSTEM
+// =========================
+
+function showTab(tabName,btn){
+
+    document
+    .querySelectorAll(".tabSection")
+    .forEach(tab=>
+        tab.classList.remove("activeTab")
+    );
+
+    document
+    .getElementById(tabName)
+    .classList.add("activeTab");
+
+    document
+    .querySelectorAll(".tabBtn")
+    .forEach(b=>
+        b.classList.remove("active")
+    );
 
     btn.classList.add("active");
 
-    const indicator = document.getElementById("tabIndicator");
+    const indicator=
+    document.getElementById(
+        "tabIndicator"
+    );
 
-    requestAnimationFrame(() => {
-        indicator.style.width = btn.offsetWidth + "px";
-        indicator.style.left = btn.offsetLeft + "px";
+    requestAnimationFrame(()=>{
+
+        indicator.style.width=
+        btn.offsetWidth+"px";
+
+        indicator.style.left=
+        btn.offsetLeft+"px";
+
     });
+
 }
 
-// ensures correct startup state (FIXED ORIGINAL BUG)
 function setupTabDefault(){
 
-    const btn = document.querySelector(".tabBtn[data-tab='planner']");
+    const btn=
+    document.querySelector(
+        ".tabBtn[data-tab='planner']"
+    );
 
     if(btn){
-        showTab("planner", btn);
+
+        showTab(
+            "planner",
+            btn
+        );
+
     }
+
 }
 
-// resize safety
-window.addEventListener("resize", () => {
-    const active = document.querySelector(".tabBtn.active");
-    const indicator = document.getElementById("tabIndicator");
+window.addEventListener(
+    "resize",
+    ()=>{
 
-    if(active && indicator){
-        indicator.style.width = active.offsetWidth + "px";
-        indicator.style.left = active.offsetLeft + "px";
+        const active=
+        document.querySelector(
+            ".tabBtn.active"
+        );
+
+        const indicator=
+        document.getElementById(
+            "tabIndicator"
+        );
+
+        if(active && indicator){
+
+            indicator.style.width=
+            active.offsetWidth+"px";
+
+            indicator.style.left=
+            active.offsetLeft+"px";
+
+        }
+
     }
-});
-
+);
 // =========================
-// MEAL GENERATION (RESTORED + FIXED)
+// GENERATE MEALS
 // =========================
 
 function generateMeals(){
 
-    const goal = goalEl.value;
-    const diet = dietEl.value;
     const type = mealTypeEl.value;
 
-    const dislikes = (dislikesEl.value || "")
-        .toLowerCase()
-        .split(",")
-        .map(x => x.trim())
-        .filter(Boolean);
+    let results = meals.filter(
+        meal => mealMatches(meal,type)
+    );
 
-    let results = meals.filter(meal => {
+    // fallback 1:
+    // keep diet + dislikes
+    // relax goal
 
-        const goalMatch = meal.goals.includes(goal);
-        const dietMatch = meal.diets.includes(diet);
-        const typeMatch = meal.type === type;
+    if(results.length < 3){
 
-        const dislikeMatch = !meal.ingredients.some(i =>
-            dislikes.includes(i.toLowerCase())
-        );
+        results = meals.filter(meal=>{
 
-        return goalMatch && dietMatch && typeMatch && dislikeMatch;
-    });
+            const dietMatch =
+                meal.diets.includes(
+                    dietEl.value
+                );
 
-    // fallback so it NEVER breaks
-    if(results.length === 0){
-        results = meals.filter(m => m.type === type);
+            const typeMatch =
+                meal.type===type;
+
+            const dislikes =
+                getDislikes();
+
+            const dislikeMatch =
+                !meal.ingredients.some(
+                    i=>dislikes.includes(
+                        i.toLowerCase()
+                    )
+                );
+
+            return (
+                dietMatch &&
+                typeMatch &&
+                dislikeMatch
+            );
+
+        });
+
     }
 
-    if(results.length === 0){
-        results = [...meals].slice(0, 6);
+    // fallback 2:
+    // keep diet
+    // ignore meal type
+
+    if(results.length < 3){
+
+        results = meals.filter(meal=>{
+
+            const dietMatch =
+                meal.diets.includes(
+                    dietEl.value
+                );
+
+            const dislikes =
+                getDislikes();
+
+            const dislikeMatch =
+                !meal.ingredients.some(
+                    i=>dislikes.includes(
+                        i.toLowerCase()
+                    )
+                );
+
+            return (
+                dietMatch &&
+                dislikeMatch
+            );
+
+        });
+
     }
 
-    displayMeals(results.slice(0, 6));
-    updateNutrition(results);
-    updateGrocery();
+    displayMeals(
+        results.slice(0,6)
+    );
+
     updateProteinTip();
+
 }
 
 // =========================
-// DISPLAY
+// DISPLAY MEALS
 // =========================
 
 function displayMeals(list){
 
-    mealResultsEl.innerHTML = "";
+    mealResultsEl.innerHTML="";
 
-    list.forEach(meal => {
+    if(list.length===0){
 
-        const card = document.createElement("div");
-        card.className = "mealCard";
+        mealResultsEl.innerHTML=
+        "<p>No meals found.</p>";
 
-        card.innerHTML = `
+        return;
+
+    }
+
+    list.forEach(meal=>{
+
+        const card=
+        document.createElement("div");
+
+        card.className=
+        "mealCard";
+
+        card.innerHTML=`
+
             <h3>${meal.name}</h3>
 
-            <p><strong>Type:</strong> ${meal.type}</p>
-            <p><strong>Calories:</strong> ${meal.calories}</p>
-            <p><strong>Protein:</strong> ${meal.protein}g</p>
+            <p>
+            <strong>Type:</strong>
+            ${meal.type}
+            </p>
 
-            <p>${meal.description}</p>
+            <p>
+            <strong>Calories:</strong>
+            ${meal.calories}
+            </p>
 
-            <button class="favoriteBtn"
-                onclick="toggleFavorite('${meal.name}')">
-                ${isFavorite(meal.name) ? "❤️ Favorited" : "🤍 Favorite"}
+            <p>
+            <strong>Protein:</strong>
+            ${meal.protein}g
+            </p>
+
+            <p>
+            ${meal.description}
+            </p>
+
+            <button
+            class="favoriteBtn"
+            onclick="toggleFavorite('${meal.name}')">
+
+            ${
+            isFavorite(meal.name)
+            ?
+            "❤️ Favorited"
+            :
+            "🤍 Favorite"
+            }
+
             </button>
+
         `;
 
-        mealResultsEl.appendChild(card);
+        mealResultsEl.appendChild(
+            card
+        );
+
     });
+
 }
 
 // =========================
-// SEARCH FIXED
+// SEARCH
 // =========================
 
 if(searchEl){
-    searchEl.addEventListener("input", function(){
 
-        const q = this.value.toLowerCase();
+searchEl.addEventListener(
+"input",
 
-        const filtered = meals.filter(m =>
-            m.name.toLowerCase().includes(q) ||
-            m.ingredients.some(i => i.toLowerCase().includes(q))
+function(){
+
+    const q=
+    this.value.toLowerCase();
+
+    const filtered=
+    meals.filter(meal=>{
+
+        const nameMatch=
+        meal.name
+        .toLowerCase()
+        .includes(q);
+
+        const ingredientMatch=
+        meal.ingredients.some(
+            i=>
+            i.toLowerCase()
+            .includes(q)
         );
 
-        displayMeals(filtered);
+        return (
+            nameMatch ||
+            ingredientMatch
+        );
+
     });
+
+    displayMeals(filtered);
+
+});
+
 }
 
 // =========================
-// RANDOM
+// RANDOM MEAL
 // =========================
 
 function randomMeal(){
 
-    const meal = meals[Math.floor(Math.random() * meals.length)];
+    let possible =
+    meals.filter(
+        meal=>mealMatches(meal)
+    );
+
+    if(
+        possible.length===0
+    ){
+
+        possible=meals;
+
+    }
+
+    const meal=
+    possible[
+        Math.floor(
+            Math.random()*
+            possible.length
+        )
+    ];
 
     displayMeals([meal]);
-    updateNutrition([meal]);
-    updateGrocery();
+
 }
 
 // =========================
-// WEEKLY
+// WEEKLY PLANNER
 // =========================
 
 function generateWeeklyPlan(){
 
-    const weekly = document.getElementById("weeklyPlan");
-    weekly.innerHTML = "";
+    const weekly =
+    document.getElementById(
+        "weeklyPlan"
+    );
 
-    const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+    weekly.innerHTML="";
 
-    days.forEach(day => {
+    const days=[
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+    ];
 
-        const meal = meals[Math.floor(Math.random() * meals.length)];
+    days.forEach(day=>{
 
-        const div = document.createElement("div");
-        div.className = "dayCard";
+        const breakfast=
+        pickMeal("breakfast");
 
-        div.innerHTML = `
-            <h3>${day}</h3>
-            <p><strong>${meal.name}</strong></p>
-            <p>${meal.calories} kcal • ${meal.protein}g protein</p>
+        const lunch=
+        pickMeal("lunch");
+
+        const dinner=
+        pickMeal("dinner");
+
+        const totalCalories=
+            breakfast.calories+
+            lunch.calories+
+            dinner.calories;
+
+        const totalProtein=
+            breakfast.protein+
+            lunch.protein+
+            dinner.protein;
+
+        const card=
+        document.createElement(
+            "div"
+        );
+
+        card.className=
+        "dayCard";
+
+        card.innerHTML=`
+
+        <h3>${day}</h3>
+
+        <br>
+
+        <p>
+        🌅
+        <strong>Breakfast:</strong>
+        ${breakfast.name}
+        </p>
+
+        <p>
+        ${breakfast.calories}
+        kcal •
+        ${breakfast.protein}g
+        protein
+        </p>
+
+        <br>
+
+        <p>
+        🥪
+        <strong>Lunch:</strong>
+        ${lunch.name}
+        </p>
+
+        <p>
+        ${lunch.calories}
+        kcal •
+        ${lunch.protein}g
+        protein
+        </p>
+
+        <br>
+
+        <p>
+        🍽
+        <strong>Dinner:</strong>
+        ${dinner.name}
+        </p>
+
+        <p>
+        ${dinner.calories}
+        kcal •
+        ${dinner.protein}g
+        protein
+        </p>
+
+        <hr>
+
+        <p>
+
+        <strong>Daily Total:</strong>
+
+        ${totalCalories}
+        kcal •
+
+        ${totalProtein}g
+        protein
+
+        </p>
+
         `;
 
-        weekly.appendChild(div);
+        weekly.appendChild(
+            card
+        );
+
     });
+
 }
 
 // =========================
-// NUTRITION
+// WEEKLY PICKER
 // =========================
 
-function updateNutrition(list){
+function pickMeal(type){
 
-    let cal = 0;
-    let protein = 0;
+    let pool=
+    meals.filter(
+        meal=>
+        mealMatches(
+            meal,
+            type
+        )
+    );
 
-    list.forEach(m => {
-        cal += m.calories;
-        protein += m.protein;
-    });
+    // fallback:
+    // keep diet
 
-    nutritionEl.innerHTML = `
-        <p><strong>Total Calories:</strong> ${cal}</p>
-        <p><strong>Total Protein:</strong> ${protein}g</p>
-    `;
-}
+    if(pool.length===0){
 
-// =========================
-// GROCERY
-// =========================
+        const dislikes=
+        getDislikes();
 
-function updateGrocery(){
+        pool=
+        meals.filter(meal=>{
 
-    const groceryEl = document.getElementById("groceryList");
+            const dietMatch=
+            meal.diets.includes(
+                dietEl.value
+            );
 
-    const items = new Set();
+            const typeMatch=
+            meal.type===type;
 
-    // ONLY FAVORITES
-    favorites.forEach(meal => {
-        meal.ingredients.forEach(ing => items.add(ing));
-    });
+            const dislikeMatch=
+            !meal.ingredients.some(
+                i=>
+                dislikes.includes(
+                    i.toLowerCase()
+                )
+            );
 
-    groceryEl.innerHTML = "";
-
-    if(items.size === 0){
-        groceryEl.innerHTML = "<p>No items yet. Add favorites to build your grocery list.</p>";
-        return;
-    }
-
-    [...items]
-        .sort()
-        .forEach(item => {
-
-            const li = document.createElement("li");
-            li.textContent = item;
-            groceryEl.appendChild(li);
+            return(
+                dietMatch &&
+                typeMatch &&
+                dislikeMatch
+            );
 
         });
+
+    }
+
+    // emergency fallback
+
+    if(pool.length===0){
+
+        pool=
+        meals.filter(
+            meal=>
+            meal.type===type
+        );
+
+    }
+
+    return pool[
+        Math.floor(
+            Math.random()*
+            pool.length
+        )
+    ];
+
 }
 
 // =========================
@@ -303,14 +677,32 @@ function updateGrocery(){
 
 function updateProteinTip(){
 
-    const a = activityEl.value;
+    const level=
+    activityEl.value;
 
-    proteinEl.textContent =
-        a === "light"
-        ? "Light activity: include protein in 2 meals daily."
-        : a === "moderate"
-        ? "Moderate activity: aim for protein in every meal."
-        : "High activity: prioritize protein in meals + snacks.";
+    if(level==="light"){
+
+        proteinEl.textContent=
+        "Light activity: include protein in at least 2 meals each day.";
+
+    }
+
+    else if(
+        level==="moderate"
+    ){
+
+        proteinEl.textContent=
+        "Moderate activity: aim for protein with every meal.";
+
+    }
+
+    else{
+
+        proteinEl.textContent=
+        "High activity: prioritize protein at meals and snacks for recovery.";
+
+    }
+
 }
 
 // =========================
@@ -318,65 +710,182 @@ function updateProteinTip(){
 // =========================
 
 function isFavorite(name){
-    return favorites.some(f => f.name === name);
+
+    return favorites.some(
+        meal=>meal.name===name
+    );
+
 }
 
 function toggleFavorite(name){
 
-    const meal = meals.find(m => m.name === name);
+    const meal=
+    meals.find(
+        m=>m.name===name
+    );
+
     if(!meal) return;
 
     if(isFavorite(name)){
-        favorites = favorites.filter(f => f.name !== name);
-    } else {
+
+        favorites=
+        favorites.filter(
+            m=>m.name!==name
+        );
+
+    }
+
+    else{
+
         favorites.push(meal);
+
     }
 
     saveFavorites();
+
     renderFavorites();
+
     updateFavoriteCounter();
-    updateGrocery(); // 🔥 NEW SYNC BEHAVIOR
+
+    updateGrocery();
 
     generateMeals();
+
 }
+
+// =========================
+// RENDER FAVORITES
+// =========================
 
 function renderFavorites(){
 
-    const el = document.getElementById("favorites");
+    const container=
+    document.getElementById(
+        "favorites"
+    );
 
-    if(favorites.length === 0){
-        el.innerHTML = "<p>No favorites yet.</p>";
+    if(
+        favorites.length===0
+    ){
+
+        container.innerHTML=
+        "<p>No favorites yet.</p>";
+
         return;
+
     }
 
-    el.innerHTML = "";
+    container.innerHTML="";
 
-    favorites.forEach(m => {
+    favorites.forEach(meal=>{
 
-        const div = document.createElement("div");
-        div.className = "favoriteCard";
+        const card=
+        document.createElement(
+            "div"
+        );
 
-        div.innerHTML = `
-            <h3>${m.name}</h3>
-            <p>${m.calories} kcal • ${m.protein}g protein</p>
+        card.className=
+        "favoriteCard";
 
-            <button onclick="toggleFavorite('${m.name}')">
-                Remove
-            </button>
+        card.innerHTML=`
+
+        <h3>
+        ${meal.name}
+        </h3>
+
+        <p>
+
+        ${meal.calories}
+        kcal •
+
+        ${meal.protein}g
+        protein
+
+        </p>
+
+        <button
+        onclick="toggleFavorite('${meal.name}')">
+
+        Remove
+
+        </button>
+
         `;
 
-        el.appendChild(div);
+        container.appendChild(
+            card
+        );
+
     });
+
 }
 
 // =========================
-// COUNTER
+// GROCERY LIST
+// =========================
+
+function updateGrocery(){
+
+    groceryEl.innerHTML="";
+
+    const ingredients=
+    new Set();
+
+    favorites.forEach(meal=>{
+
+        meal.ingredients.forEach(
+            ingredient=>
+            ingredients.add(
+                ingredient
+            )
+        );
+
+    });
+
+    if(
+        ingredients.size===0
+    ){
+
+        groceryEl.innerHTML=
+
+        "<p>Add favorite meals to build your grocery list.</p>";
+
+        return;
+
+    }
+
+    [...ingredients]
+    .sort()
+    .forEach(item=>{
+
+        const li=
+        document.createElement(
+            "li"
+        );
+
+        li.textContent=item;
+
+        groceryEl.appendChild(
+            li
+        );
+
+    });
+
+}
+
+// =========================
+// FAVORITE COUNTER
 // =========================
 
 function updateFavoriteCounter(){
-    if(favCounterEl){
-        favCounterEl.textContent = `❤️ ${favorites.length} favorites`;
-    }
+
+    if(!favCounterEl)
+    return;
+
+    favCounterEl.textContent=
+
+    `❤️ ${favorites.length} favorites`;
+
 }
 
 // =========================
@@ -384,48 +893,171 @@ function updateFavoriteCounter(){
 // =========================
 
 function saveFavorites(){
-    localStorage.setItem("favorites", JSON.stringify(favorites));
+
+    localStorage.setItem(
+
+        "favorites",
+
+        JSON.stringify(
+            favorites
+        )
+
+    );
+
 }
 
 function loadFavorites(){
 
-    const data = localStorage.getItem("favorites");
+    const data=
+
+    localStorage.getItem(
+        "favorites"
+    );
 
     if(data){
-        favorites = JSON.parse(data);
+
+        favorites=
+        JSON.parse(data);
+
     }
 
     renderFavorites();
-    updateGrocery(); // 🔥 ensures grocery list loads on refresh
-    }
+
+    updateFavoriteCounter();
+
+    updateGrocery();
+
+}
 
 // =========================
 // DARK MODE
 // =========================
 
 function toggleDarkMode(){
-    document.body.classList.toggle("dark");
+
+    document.body.classList.toggle(
+        "dark"
+    );
 
     localStorage.setItem(
+
         "darkMode",
-        document.body.classList.contains("dark")
+
+        document.body.classList.contains(
+            "dark"
+        )
+
     );
+
 }
 
 function loadDarkMode(){
 
-    if(localStorage.getItem("darkMode") === "true"){
-        document.body.classList.add("dark");
+    if(
+
+    localStorage.getItem(
+        "darkMode"
+    )==="true"
+
+    ){
+
+        document.body.classList.add(
+            "dark"
+        );
+
     }
+
 }
 
 // =========================
 // BUTTON EVENTS
 // =========================
 
-generateBtn?.addEventListener("click", generateMeals);
-randomBtn?.addEventListener("click", randomMeal);
-weeklyBtn?.addEventListener("click", generateWeeklyPlan);
+generateBtn?.addEventListener(
 
-document.getElementById("darkModeBtn")
-?.addEventListener("click", toggleDarkMode);
+    "click",
+
+    generateMeals
+
+);
+
+randomBtn?.addEventListener(
+
+    "click",
+
+    randomMeal
+
+);
+
+weeklyBtn?.addEventListener(
+
+    "click",
+
+    generateWeeklyPlan
+
+);
+
+activityEl?.addEventListener(
+
+    "change",
+
+    updateProteinTip
+
+);
+
+document
+.getElementById(
+    "darkModeBtn"
+)
+
+?.addEventListener(
+
+    "click",
+
+    toggleDarkMode
+
+);
+
+// =========================
+// STICKY NAVBAR
+// =========================
+
+window.addEventListener(
+
+    "scroll",
+
+    ()=>{
+
+        const bar=
+
+        document.getElementById(
+            "topBar"
+        );
+
+        if(
+            window.scrollY>5
+        ){
+
+            bar.classList.add(
+                "scrolled"
+            );
+
+        }
+
+        else{
+
+            bar.classList.remove(
+                "scrolled"
+            );
+
+        }
+
+    }
+
+);
+
+// =========================
+// INITIAL PROTEIN TIP
+// =========================
+
+updateProteinTip();
