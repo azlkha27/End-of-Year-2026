@@ -103,8 +103,8 @@ body{
     transition:0.2s ease;
 }
 
-.tabBtn:hover {
-    color: black; 
+.tabBtn:hover{
+    color:#5d7285;
 }
 
 .tabBtn.active {
@@ -168,7 +168,6 @@ button{
 }
 
 button:hover{
-    background:grey;
     transform:translateY(-1px);
 }
 
@@ -248,9 +247,20 @@ label{
 .dayCard{
     background:white;
     border:1px solid #eaeaea;
-    padding:12px;
     border-radius:12px;
-    margin-bottom:10px;
+    padding:16px;
+    margin-bottom:16px;
+
+    transition:.25s;
+}
+
+.dayCard:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+.dayCard h3{
+    margin-bottom:12px;
 }
 
 /* =========================
@@ -262,10 +272,23 @@ label{
 }
 
 #groceryList li{
-    padding:10px;
+
+    padding:12px;
+
     background:#f4f4f5;
-    margin-bottom:6px;
+
+    margin-bottom:8px;
+
     border-radius:8px;
+
+    transition:.2s;
+}
+
+#groceryList li:hover{
+
+    background:#e9ecef;
+
+    transform:translateX(4px);
 }
 
 /* =========================
@@ -422,3 +445,121 @@ label {
     letter-spacing: 0.08em;
     font-weight: 600;
 }
+
+#about p{
+    line-height:1.7;
+    color:#555;
+}
+
+body.dark #about p{
+    color:#d5d5d5;
+}
+
+#weeklyPlan{
+    display:grid;
+    gap:14px;
+}
+
+.dayCard{
+    background:white;
+    border:1px solid #eaeaea;
+    border-radius:14px;
+    padding:16px;
+    transition:.2s ease;
+}
+
+.dayCard:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+.dayCard h3{
+    margin-bottom:10px;
+}
+
+body.dark .dayCard{
+    background:#1a1a1c;
+    border-color:#2a2a2a;
+}
+
+#grocery p{
+    color:#666;
+}
+
+body.dark #grocery p{
+    color:#ccc;
+}
+
+#proteinTip{
+    line-height:1.6;
+}
+
+#generateBtn{
+    background:#3b82f6;
+}
+
+#generateBtn:hover{
+    background:#2563eb;
+}
+
+#randomBtn{
+    background:#22c55e;
+}
+
+#randomBtn:hover{
+    background:#16a34a;
+}
+
+.favoriteCard button{
+    background:#ef4444;
+}
+
+.favoriteCard button:hover{
+    background:#dc2626;
+}
+
+.weekMeal{
+
+    background:#f8f9fa;
+
+    border-radius:10px;
+
+    padding:10px;
+
+    margin-bottom:10px;
+
+    border-left:4px solid #3b82f6;
+}
+
+.weekMeal strong{
+    display:block;
+    margin-bottom:4px;
+}
+
+.mealCard h3{
+    margin-bottom:8px;
+}
+
+.mealCard p{
+    margin-bottom:6px;
+}
+
+#about p{
+
+    line-height:1.7;
+
+    margin-bottom:14px;
+}
+
+#weeklyPlan{
+
+    margin-top:16px;
+}
+
+body.dark .weekMeal{
+
+    background:#2a2a2a;
+
+    border-left-color:#60a5fa;
+}
+
